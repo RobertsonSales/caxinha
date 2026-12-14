@@ -56,6 +56,7 @@ function doPost(e) {
     if (action === 'markInstallment') return json_({ ok: true, data: markInstallment_(payload) });
     if (action === 'addIncome') return json_({ ok: true, data: addIncome_(payload) });
     if (action === 'saveSettlement') return json_({ ok: true, data: saveSettlement_(payload.rows || []) });
+    if (action === 'replaceAll') return json_({ ok: true, data: replaceAll_(payload.snapshot || {}) });
     if (action === 'log') return json_({ ok: true, data: log_(payload) });
     return json_({ ok: false, error: 'Ação POST desconhecida.' });
   } catch (err) {
@@ -182,6 +183,63 @@ function saveSettlement_(rows) {
   }
   log_({ action: 'replace', entity: 'settlement', entityId: '', details: 'Rateio atualizado' });
   return { rows: rows.length };
+}
+
+function replaceAll_(snapshot) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    setupCaixinha();
+    const now = new Date();
+    const config = snapshot.config || {};
+    const configRows = [
+      ['valor_cota', Number(config.valorCota || 100), 'Valor nominal de cada cota mensal'],
+      ['taxa_juros', Number(config.taxaJuros || 0.03), 'Juros simples ao mês'],
+      ['limite_pct', Number(config.limitePct || 0.8), 'Limite sem avalista'],
+      ['multa_pct', Number(config.multaPct || 0.02), 'Multa fixa por atraso'],
+      ['mora_dia', Number(config.moraDia || 0.001), 'Juros de mora por dia'],
+      ['mes_atual', Number(config.mesAtual || 1), 'Mês corrente do ciclo'],
+      ['inicio_ciclo', config.inicio || '2026-01-01', 'Data de início do ciclo'],
+      ['nome_grupo', config.nomeGrupo || 'Caixinha Colaborativa', 'Nome usado nos relatórios']
+    ];
+    replaceRows_(SHEETS.CONFIG, configRows);
+
+    const members = snapshot.membros || [];
+    replaceRows_(SHEETS.MEMBERS, members.map(function(m) {
+      return [m.id, m.nome, Number(m.cotas || 1), String(m.status || 'ativo').toLowerCase() === 'inativo' ? 'inativo' : 'ativo', m.criado_em || now, now];
+    }));
+
+    const payments = [];
+    members.forEach(function(m) {
+      Object.keys(m.pagamentos || {}).forEach(function(month) {
+        const item = m.pagamentos[month];
+        const paid = item === true || Boolean(item && item.pago);
+        payments.push([Utilities.getUuid(), m.id, Number(month), paid, item && item.data || '', Number(item && item.valor || 0), Number(item && item.multa || 0), item && item.observacao || '', now]);
+      });
+    });
+    replaceRows_(SHEETS.PAYMENTS, payments);
+
+    replaceRows_(SHEETS.LOANS, (snapshot.emprestimos || []).map(function(e) {
+      const total = Number(e.parcelasTotal || 1);
+      const paid = Number(e.parcelasPagas || 0);
+      return [e.id || Utilities.getUuid(), e.membroId, e.avalistaId || '', e.data || now, e.prioridade || 'normal', e.motivo || '', Number(e.principal || 0), total, paid, Number(e.taxaJuros || config.taxaJuros || 0.03), paid >= total ? 'quitado' : 'ativo', now];
+    }));
+
+    replaceRows_(SHEETS.INCOME, (snapshot.rendimentos || []).map(function(r) {
+      return [r.id || Utilities.getUuid(), Number(r.mes || 1), r.tipo || 'CDB', r.descricao || '', Number(r.valor || 0), r.data_lancamento || now, now];
+    }));
+    log_({ action: 'replaceAll', entity: 'snapshot', entityId: '', details: JSON.stringify({ membros: members.length, pagamentos: payments.length }) });
+    return { membros: members.length, pagamentos: payments.length };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function replaceRows_(sheetName, rows) {
+  const sheet = getSheet_(sheetName);
+  const width = HEADERS[sheetName === SHEETS.MEMBERS ? 'MEMBERS' : sheetName === SHEETS.PAYMENTS ? 'PAYMENTS' : sheetName === SHEETS.LOANS ? 'LOANS' : sheetName === SHEETS.INCOME ? 'INCOME' : 'CONFIG'].length;
+  if (sheet.getLastRow() > 1) sheet.getRange(2, 1, sheet.getLastRow() - 1, width).clearContent();
+  if (rows.length) sheet.getRange(2, 1, rows.length, width).setValues(rows);
 }
 
 function log_(p) {

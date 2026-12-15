@@ -1,37 +1,104 @@
-# Caixinha Colaborativa
+Caixinha Colaborativa
 
-Aplicação estática de gestão de aportes, empréstimos internos, rendimentos CDB e rateio final.
+Aplicação single-file para gestão de aportes, empréstimos internos, rendimentos CDB e rateio proporcional. Nesta versão, o Google Sheets é a fonte única dos dados operacionais: o frontend não usa localStorage, dados seed ou backup/restauração JSON.
 
-## Estrutura
+Arquitetura
 
-```text
+Plain Text
+
+
 .
-├── index.html
+├── index.html                 # frontend HTML + CSS + JS embutidos
+├── api/
+│   └── sheets.js              # proxy Vercel -> Apps Script
 ├── apps-script/
-│   └── Code.gs
+│   └── Code.gs                # API vinculada ao Google Sheets
 ├── docs/
 │   └── IMPLANTACAO.md
 ├── README.md
 └── .gitignore
-```
 
-## Publicação
 
-1. Publique este repositório privado no GitHub.
-2. Na Vercel, abra **New Project > Import Git Repository**.
-3. Selecione o repositório.
-4. Use configuração estática, sem build command.
-5. Clique em **Deploy**.
 
-## Google Sheets
+O navegador chama somente /api/sheets. A função Vercel lê GOOGLE_SHEETS_API_URL e GOOGLE_SHEETS_API_TOKEN no ambiente server-side e encaminha as requisições ao Apps Script. A URL do Apps Script e o token não são expostos no HTML público.
 
-1. Crie uma planilha oficial.
-2. Abra **Extensões > Apps Script**.
-3. Copie `apps-script/Code.gs` para o editor.
-4. Execute `setupCaixinha()` uma vez.
-5. Configure `API_TOKEN` em **Configurações do projeto > Propriedades do script**.
-6. Publique o Apps Script em **Implantar > Nova implantação > App da Web**.
+Comportamento dos dados
 
-O arquivo HTML continua operando offline com `localStorage`, CSV/TSV e backup JSON. O Apps Script disponibiliza uma API para uma futura sincronização online controlada.
+Ao entrar, a aplicação começa com um estado vazio e executa health seguido de readAll. Se a planilha estiver vazia, o dashboard permanece zerado e informa que não há registros. Cadastros, alterações e lançamentos são enviados automaticamente ao Sheets através de replaceAll depois da sincronização inicial. Uma fila de escrita evita perder edições enquanto outra gravação está em andamento. A autenticação Master apresentada no HTML é apenas uma barreira operacional; não é segurança bancária nem substitui controles de servidor.
 
-Consulte o arquivo `Roteiro_Implantacao_GitHub_Vercel_GoogleSheets.md` entregue junto do projeto para o passo a passo completo.
+Recursos da interface
+
+•
+Página inicial pública, separada do dashboard, com hero visual e carrossel animado em SVG/CSS inline.
+
+•
+O botão “Abrir dashboard” abre primeiro a tela de login; o dashboard só é liberado após autenticação.
+
+•
+A redefinição de senha ocorre em formulário interno, com frase de recuperação, confirmação da nova senha e olho para mostrar/ocultar caracteres; a credencial fica apenas na sessão do navegador.
+
+•
+Dashboard principal vazio quando não existem registros na planilha.
+
+•
+Matriz de aportes, empréstimos, rendimentos, rateio e participantes.
+
+•
+Área de participantes separada da aba Config. Master, com edição de nome/cotas e ativação ou inativação sem apagar o histórico.
+
+•
+Relatório profissional pelo botão Relatório PDF, com impressão A4 horizontal, cabeçalho repetido, cards, resumos, insights, tabelas e quebras inteligentes.
+
+•
+Exportação Excel em .xls compatível com Excel e LibreOffice, com métricas e tabelas estilizadas.
+
+•
+CSV/TSV continuam disponíveis apenas como ferramentas de intercâmbio com o Sheets; não são fonte de persistência da aplicação.
+
+•
+Cada pagamento mantém sua data no Sheets. O saldo corrigido é calculado aporte a aporte, aplicando as taxas mensais registradas pelo Master em CONFIG na chave taxas_correcao.
+
+•
+A tabela de participantes possui o ícone de olho para extrato individual, com histórico de aportes, taxa acumulada, correção, saldo corrigido e empréstimos vinculados. O extrato pode ser impresso/salvo em PDF A4 horizontal, compartilhado via WhatsApp ou encaminhado por e-mail.
+
+Publicação
+
+1.
+Faça commit de index.html, api/sheets.js, apps-script/Code.gs, README.md e docs/IMPLANTACAO.md no repositório GitHub.
+
+2.
+Na Vercel, importe o repositório como projeto estático, sem build command e com a raiz como diretório de saída.
+
+3.
+Em Settings > Environment Variables, configure:
+
+•
+GOOGLE_SHEETS_API_URL: URL /exec do Web App do Apps Script, sem query string;
+
+•
+GOOGLE_SHEETS_API_TOKEN: mesmo valor de API_TOKEN nas propriedades do Apps Script.
+
+
+
+4.
+Marque Production, Preview e Development conforme necessário e faça Redeploy.
+
+Google Sheets
+
+1.
+Crie a planilha oficial e abra Extensões > Apps Script.
+
+2.
+Cole apps-script/Code.gs e execute setupCaixinha() uma vez.
+
+3.
+Confirme as abas CONFIG, MEMBROS, APORTES, EMPRESTIMOS, RENDIMENTOS, RATEIO_FINAL e LOG.
+
+4.
+Crie a propriedade de script API_TOKEN.
+
+5.
+Publique como App da Web, copie a URL /exec e configure-a apenas na Vercel.
+
+Consulte docs/IMPLANTACAO.md para o passo a passo completo, permissões, testes, diagnóstico e checklist.
+

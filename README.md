@@ -63,10 +63,10 @@ Tema claro/escuro com alternância no cabeçalho, preservado durante a sessão.
 Manual de acesso, uso, remuneração e responsabilidades dentro da ficha, com compartilhamento separado via WhatsApp e e-mail.
 
 •
-PDF profissional do manual e regulamento, acompanhado dos recibos de aportes registrados para o participante selecionado.
+PDF profissional do manual e regulamento, independente dos recibos de aportes.
 
 •
-Recibos administrativos individuais com competência, data, cotas, valor nominal e campos de assinatura do participante e do Master.
+Recibos administrativos independentes, com competência, data, cotas, valor nominal e campos de assinatura; cada aporte pago pode ser impresso separadamente na ficha individual.
 
 •
 Exportação Excel em .xls compatível com Excel e LibreOffice, com métricas e tabelas estilizadas.

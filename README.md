@@ -51,10 +51,10 @@ Matriz de aportes, empréstimos, rendimentos, rateio e participantes.
 Ficha individual acessível pelo ícone de olho no dashboard principal, na matriz de Aportes e na aba Participantes.
 
 •
-Relatório profissional pelo botão Relatório PDF, com impressão A4 horizontal, cabeçalho repetido, cards, resumos, insights, tabelas e quebras inteligentes.
+Relatório profissional pelo botão Relatório PDF, com impressão A4 horizontal, cabeçalho repetido, cards, resumos, insights, tabelas, quebras inteligentes e sem páginas residuais em branco.
 
 •
-PDF da ficha individual em A4 vertical, adequado para extrato, com histórico de aportes, correção e empréstimos vinculados.
+PDFs dos participantes em A4 vertical, sem páginas em branco, com dados cadastrais, histórico de aportes, correção e empréstimos vinculados.
 
 •
 Tema claro/escuro com alternância no cabeçalho, preservado durante a sessão.

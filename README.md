@@ -63,6 +63,12 @@ Tema claro/escuro com alternância no cabeçalho, preservado durante a sessão.
 Manual de acesso, uso, remuneração e responsabilidades dentro da ficha, com compartilhamento separado via WhatsApp e e-mail.
 
 •
+PDF profissional do manual e regulamento, acompanhado dos recibos de aportes registrados para o participante selecionado.
+
+•
+Recibos administrativos individuais com competência, data, cotas, valor nominal e campos de assinatura do participante e do Master.
+
+•
 Exportação Excel em .xls compatível com Excel e LibreOffice, com métricas e tabelas estilizadas.
 
 •
@@ -76,6 +82,9 @@ A tabela de participantes possui o ícone de olho para extrato individual, com h
 
 •
 O manual da ficha explica que a remuneração pode reunir correção mensal dos aportes, juros de empréstimos internos, rendimentos líquidos de CDB/aplicação aprovada e multas previstas. O operador Master designado pelo grupo registra essas informações e apresenta a prestação de contas; os membros devem conferir os comprovantes e aprovar conforme o regulamento.
+
+•
+O campo da taxa de correção recebe percentual. Assim, 1,0107 significa 1,0107% ao mês. Se a fonte oficial apresentar o índice 1,0107 como fator, a taxa equivalente é 1,07%, e deve ser informado 1,07 no campo. A diferença deve ser confirmada no regulamento ou na fonte econômica antes do fechamento.
 
 Publicação
 

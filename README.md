@@ -78,6 +78,12 @@ CSV/TSV continuam disponíveis apenas como ferramentas de intercâmbio com o She
 Cada pagamento mantém sua data no Sheets. O saldo corrigido é calculado aporte a aporte, aplicando as taxas mensais registradas pelo Master em CONFIG na chave taxas_correcao.
 
 •
+Na matriz de Aportes, cada competência possui um campo para a data real de pagamento. Marcar o botão não usa mais a data do clique como verdade econômica; a data deve ser conferida ou corrigida pelo Master.
+
+•
+Multa e mora incidem somente sobre competências ainda não pagas após o vencimento. Um aporte efetivamente pago não recebe multa apenas porque foi lançado no sistema depois.
+
+•
 A tabela de participantes possui o ícone de olho para extrato individual, com histórico de aportes, taxa acumulada, correção, saldo corrigido e empréstimos vinculados. O extrato pode ser impresso/salvo em PDF A4 vertical, compartilhado via WhatsApp ou encaminhado por e-mail.
 
 •

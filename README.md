@@ -11,6 +11,7 @@ Plain Text
 ├── index.html                 # frontend HTML + CSS + JS embutidos
 ├── api/
 │   └── sheets.js              # proxy Vercel -> Apps Script
+├── vercel.json                # cabeçalhos para evitar cache do frontend
 ├── apps-script/
 │   └── Code.gs                # API vinculada ao Google Sheets
 ├── docs/
@@ -47,7 +48,19 @@ Matriz de aportes, empréstimos, rendimentos, rateio e participantes.
 Área de participantes separada da aba Config. Master, com edição de nome/cotas e ativação ou inativação sem apagar o histórico.
 
 •
+Ficha individual acessível pelo ícone de olho no dashboard principal, na matriz de Aportes e na aba Participantes.
+
+•
 Relatório profissional pelo botão Relatório PDF, com impressão A4 horizontal, cabeçalho repetido, cards, resumos, insights, tabelas e quebras inteligentes.
+
+•
+PDF da ficha individual em A4 vertical, adequado para extrato, com histórico de aportes, correção e empréstimos vinculados.
+
+•
+Tema claro/escuro com alternância no cabeçalho, preservado durante a sessão.
+
+•
+Manual de acesso, uso, remuneração e responsabilidades dentro da ficha, com compartilhamento separado via WhatsApp e e-mail.
 
 •
 Exportação Excel em .xls compatível com Excel e LibreOffice, com métricas e tabelas estilizadas.
@@ -59,7 +72,10 @@ CSV/TSV continuam disponíveis apenas como ferramentas de intercâmbio com o She
 Cada pagamento mantém sua data no Sheets. O saldo corrigido é calculado aporte a aporte, aplicando as taxas mensais registradas pelo Master em CONFIG na chave taxas_correcao.
 
 •
-A tabela de participantes possui o ícone de olho para extrato individual, com histórico de aportes, taxa acumulada, correção, saldo corrigido e empréstimos vinculados. O extrato pode ser impresso/salvo em PDF A4 horizontal, compartilhado via WhatsApp ou encaminhado por e-mail.
+A tabela de participantes possui o ícone de olho para extrato individual, com histórico de aportes, taxa acumulada, correção, saldo corrigido e empréstimos vinculados. O extrato pode ser impresso/salvo em PDF A4 vertical, compartilhado via WhatsApp ou encaminhado por e-mail.
+
+•
+O manual da ficha explica que a remuneração pode reunir correção mensal dos aportes, juros de empréstimos internos, rendimentos líquidos de CDB/aplicação aprovada e multas previstas. O operador Master designado pelo grupo registra essas informações e apresenta a prestação de contas; os membros devem conferir os comprovantes e aprovar conforme o regulamento.
 
 Publicação
 
@@ -82,6 +98,8 @@ GOOGLE_SHEETS_API_TOKEN: mesmo valor de API_TOKEN nas propriedades do Apps Scrip
 
 4.
 Marque Production, Preview e Development conforme necessário e faça Redeploy.
+
+O arquivo vercel.json instrui a Vercel a entregar / e /index.html com Cache-Control: no-store. Depois de alterar arquivos no GitHub, confirme uma nova implantação com o commit correto antes de testar o domínio de produção.
 
 Google Sheets
 
